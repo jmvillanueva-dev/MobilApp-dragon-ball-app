@@ -72,7 +72,7 @@ export const globalStyles = StyleSheet.create({
     marginBottom: 2,
   },
 
-  characterKi: {
+  characterItemInfo: {
     fontSize: 12,
     color: Colors.textSecondary,
   },
