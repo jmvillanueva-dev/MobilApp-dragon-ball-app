@@ -323,4 +323,20 @@ export const globalStyles = StyleSheet.create({
     shadowRadius: 4,
     height: 60,
   },
+
+  // SearchBar
+  searchContainer: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    backgroundColor: "#f5f5f5",
+  },
+  searchInput: {
+    backgroundColor: "white",
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderRadius: 8,
+    fontSize: 16,
+    borderWidth: 1,
+    borderColor: "#e0e0e0",
+  },
 });

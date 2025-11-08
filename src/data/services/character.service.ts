@@ -1,8 +1,10 @@
-import { apiClient } from "./api.config";
 import {
   Character,
+  CharacterFilters,
   CharactersResponse,
+  FilteredCharactersResponse,
 } from "../../domain/models/Character.model";
+import { apiClient } from "./api.config";
 
 /**
  * Servicio de Personajes
@@ -45,5 +47,58 @@ export class CharacterService {
       console.error(`Error al obtener personaje ${id}:`, error);
       throw error;
     }
+  }
+
+  /**
+   * ENDPOINT 3: Filtrar personajes (sin paginación)
+   * GET /characters?name={name}&race={race}&affiliation={affiliation}&gender={gender}
+   *
+   * Los filtros no tienen paginación y devuelven directamente un array
+   */
+  static async filterCharacters(
+    filters: CharacterFilters
+  ): Promise<FilteredCharactersResponse> {
+    try {
+      // Construir parámetros de query, excluyendo valores vacíos
+      const params: Record<string, string> = {};
+
+      if (filters.name && filters.name.trim()) {
+        params.name = filters.name.trim();
+      }
+      if (filters.race) {
+        params.race = filters.race;
+      }
+      if (filters.affiliation) {
+        params.affiliation = filters.affiliation;
+      }
+      if (filters.gender) {
+        params.gender = filters.gender;
+      }
+
+      console.log("Filter params:", params);
+
+      const response = await apiClient.get<FilteredCharactersResponse>(
+        "/characters",
+        {
+          params,
+        }
+      );
+
+      console.log("Filter API Response:", response.data);
+      return response.data;
+    } catch (error) {
+      console.error("Error al filtrar personajes:", error);
+      throw error;
+    }
+  }
+
+  /**
+   * ENDPOINT 4: Buscar personajes por nombre solamente
+   * GET /characters?name={searchTerm}
+   */
+  static async searchCharactersByName(
+    searchTerm: string
+  ): Promise<FilteredCharactersResponse> {
+    return this.filterCharacters({ name: searchTerm });
   }
 }
